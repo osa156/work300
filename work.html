@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAGOS REVIEW — A Magazine of Nigerian Appetites</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --ink: #1a1a1a;
+            --paper: #faf8f5;
+            --warm: #f5f0e8;
+            --accent: #c41e3a;
+            --muted: #8a8279;
+            --light-muted: #b5ada4;
+            --border: #e0d5c7;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Header */
+        .masthead {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 2rem 0 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .masthead h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .masthead .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--light-muted);
+            letter-spacing: 0.05em;
+        }
+        
+        .masthead .issue-info {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+        }
+        
+        /* Navigation */
+        .nav-bar {
+            background: var(--warm);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-bar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-bar a {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-bar a:hover {
+            color: var(--accent);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .hero-main {
+            position: relative;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #2c1810 0%, #4a3028 50%, #1a0f0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .hero-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+        }
+        
+        .hero-category {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-excerpt {
+            color: rgba(255,255,255,0.8);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 90%;
+        }
+        
+        .hero-author {
+            margin-top: 1.5rem;
+            color: var(--light-muted);
+            font-size: 0.85rem;
+        }
+        
+        .hero-author strong {
+            color: white;
+            font-weight: 500;
+        }
+        
+        /* Side Stories */
+        .side-stories {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .side-story {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
+        }
+        
+        .side-story:last-child {
+            border-bottom: none;
+        }
+        
+        .side-story .category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .side-story h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+        
+        .side-story p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .side-story .meta {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--light-muted);
+        }
+        
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            padding: 4rem 0 2rem;
+        }
+        
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-header .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+            margin: 1rem auto;
+        }
+        
+        .section-header p {
+            color: var(--muted);
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+        }
+        
+        /* Article Grid */
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            padding-bottom: 4rem;
+        }
+        
+        .article-card {
+            background: white;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 220px;
+            background: var(--warm);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .article-image.food { background: linear-gradient(135deg, #3d2817 0%, #5c3d2e 100%); }
+        .article-image.market { background: linear-gradient(135deg, #1a3a3a 0%, #2d5a5a 100%); }
+        .article-image.music { background: linear-gradient(135deg, #2a1a3a 0%, #4a305a 100%); }
+        .article-image.fashion { background: linear-gradient(135deg, #3a1a1a 0%, #5a3030 100%); }
+        .article-image.tech { background: linear-gradient(135deg, #1a2a3a 0%, #2d4a5a 100%); }
+        .article-image.art { background: linear-gradient(135deg, #3a3a1a 0%, #5a5a30 100%); }
+        
+        .article-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .article-content {
+            padding: 1.5rem;
+        }
+        
+        .article-content .category {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .article-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+        
+        .article-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .article-content .meta {
+            font-size: 0.8rem;
+            color: var(--light-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+        
+        /* Feature Article */
+        .feature-article {
+            background: white;
+            border: 1px solid var(--border);
+            margin-bottom: 4rem;
+        }
+        
+        .feature-header {
+            padding: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .feature-header .category {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-header .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-header .byline {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        
+        .feature-header .byline strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+        
+        .feature-body {
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .feature-body p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--ink);
+        }
+        
+        .feature-body p:first-child::first-letter {
+            font-size: 3.5rem;
+            float: left;
+            line-height: 0.8;
+            padding-right: 0.1em;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .feature-body h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1rem;
+            color: var(--ink);
+        }
+        
+        .feature-body blockquote {
+            border-left: 3px solid var(--accent);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+        
+        .pull-quote {
+            background: var(--warm);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .pull-quote p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem !important;
+            font-style: italic;
+            color: var(--ink);
+            margin: 0 !important;
+        }
+        
+        .pull-quote .attribution {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-style: normal;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Contributors */
+        .contributors {
+            background: var(--warm);
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+        }
+        
+        .contributors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .contributor {
+            text-align: center;
+        }
+        
+        .contributor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--ink);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--paper);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .contributor h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .contributor p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer .social {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer .social a {
+            color: var(--light-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+        
+        .footer .social a:hover {
+            color: var(--paper);
+        }
+        
+        .footer .copyright {
+            font-size: 0.75rem;
+            color: var(--muted);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .article-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contributors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .masthead h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .article-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contributors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-header, .feature-body {
+                padding: 1.5rem;
+            }
+            
+            .nav-bar ul {
+                gap: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Masthead -->
+    <header class="masthead">
+        <div class="container">
+            <h1>Lagos Review</h1>
+            <p class="tagline">A Magazine of Nigerian Appetites — Food, Culture & Commerce</p>
+            <p class="issue-info">Issue 47 &mdash; May 2026 &mdash; The Market Issue</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="container">
+            <ul>
+                <li><a href="#markets">Markets</a></li>
+                <li><a href="#kitchens">Kitchens</a></li>
+                <li><a href="#voices">Voices</a></li>
+                <li><a href="#commerce">Commerce</a></li>
+                <li><a href="#culture">Culture</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-main">
+                    <div class="hero-image">
+                        <div class="hero-image-overlay">
+                            <span class="hero-category">Cover Story</span>
+                            <h2 class="hero-title">What Nigeria Trades: A Report from the Nation of Middlemen</h2>
+                            <p class="hero-excerpt">From the pepper grinders of Mile 12 to the cryptocurrency traders in Lekki, Nigeria's markets are not merely places of exchange—they are the country's true parliament, where power is negotiated in handfuls of cash and whispered prices.</p>
+                            <p class="hero-author">By <strong>Osagie Aromose</strong> &mdash; Photography by Yagazie Emezi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="side-stories">
+                    <div class="side-story">
+                        <div class="category">First Person</div>
+                        <h3>The Woman Who Sells Ice to Fish</h3>
+                        <p>How Mama Nkechi built a cold-chain empire from a single generator and a dream of preventing spoilage at Lagos landing beaches.</p>
+                        <div class="meta">By Chika Unigwe &mdash; 12 min read</div>
+                    </div>
+                    <div class="side-story">
+                        <div class="category">Investigation</div>
+                        <h3>The Tomato Cartel</h3>
+                        <p>Inside the invisible network that controls Nigeria's most volatile vegetable, from Kano farms to Lagos stew pots.</p>
+                        <div class="meta"> by Emmanuel Iduma &mdash; 18 min read</div>
+                    </div>
+                    <div class="side-story">
+                        <div class="category">Profile</div>
+                        <h3>The Last Leatherworker of Kano</h3>
+                        <p>Alhaji Ibrahim has tanned hides for sixty years. Now his grandchildren want to code in Abuja.</p>
+                        <div class="meta">By Aminatta Forna &mdash; 14 min read</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Article -->
+    <section class="container" id="markets">
+        <article class="feature-article">
+            <div class="feature-header">
+                <span class="category">Cover Story &mdash; Commerce</span>
+                <h2>What Nigeria Trades: A Report from the Nation of Middlemen</h2>
+                <p class="subtitle">A ground-level portrait of how Nigerians buy, sell, and survive in the spaces between official economies</p>
+                <div class="byline">By <strong>Osagie Aromose</strong> &mdash; Lagos, Ibadan, Kano, Onitsha &mdash; May 2026</div>
+            </div>
+            <div class="feature-body">
+                <p>The negotiation begins, as it always does, with silence.</p>
+                
+                <p>In the predawn darkness of Mile 12 Market, Lagos's arterial hub for vegetables and violence, Alhaji Musa Yusuf stands before a mound of Scotch bonnet peppers that glow like embers in the weak light of a diesel generator. The seller, a woman from Ibadan whose name he does not know and does not need to know, has not yet spoken. She has merely placed her hand on the mound—a gesture of possession, of invitation, of warning. The price will emerge not from numbers but from a choreography of glances, gestures, and the weight of a plastic bag filled with sample peppers that Alhaji Musa lifts to his nose, inhaling with the concentration of a man sniffing wine.</p>
+                
+                <p>"Too much rain in Oyo," he says finally, setting the bag down with deliberate care. "These are soft. They will not last through tomorrow."</p>
+                
+                <p>The woman smiles, revealing a gap where an incisor once lived. "Alhaji, you have not tasted them. You have only smelled your own fear that someone else will buy them first."</p>
+                
+                <p>This is Nigeria in miniature: a nation of 220 million people, Africa's largest economy, and perhaps the world's most sophisticated informal market—yet a country where commerce operates in the shadows of official statistics, where the true GDP is measured in cash stuffed under mattresses and whispered agreements sealed with nothing more than a handshake and the fear of Allah.</p>
+                
+                <p>I have come to understand what Nigerians trade, why they trade it, and at what cost—economically, socially, and existentially. The answers, like the peppers at Mile 12, are not simple. They burn.</p>
+                
+                <h3>The Historical Ledger</h3>
+                
+                <p>To understand Nigerian trade is to understand that this was always a nation of middlemen. Long before the British arrived with their ledgers and their racial hierarchies, the peoples of the Niger Delta and the savanna interior had built elaborate networks of exchange. The trans-Saharan trade routes carried gold, salt, and enslaved human beings northward; the Atlantic trade brought European goods, firearms, and eventually, the industrialised horror of the slave trade itself. The middleman was not a peripheral figure. He was the architecture.</p>
+                
+                <p>The colonial era formalised this role while simultaneously degrading it. The British needed Nigerian traders—Lebanese, Syrian, and indigenous—to move goods from port to hinterland, to translate between metropolitan capital and village need. But they also despised these intermediaries, viewing them as parasitic, as obstacles to the direct extraction that true colonialism required. The "middleman" became a slur in colonial reports, a problem to be solved by infrastructure, by railways, by the direct rule that never quite arrived.</p>
+                
+                <p>Post-independence, the middleman did not vanish. He proliferated. The oil boom of the 1970s created a new class of traders: government contractors who moved between Abuja and London, import licence holders who navigated the labyrinth of military-era regulations, the "briefcase businessmen" who carried nothing but connections and the confidence to monetise them. The structural adjustment programmes of the 1980s, rather than destroying this informal economy, entrenched it. When the formal sector collapsed, the informal sector absorbed the shock, as it always had.</p>
+                
+                <p>And then, in the last decade, something unprecedented occurred.</p>
+                
+                <h3>The Practical Miracle</h3>
+                
+                <p>Consider the logistics. Nigeria ranks 131st on the World Bank's Ease of Doing Business index. The ports at Apapa and Tin Can Island are notorious for delays that can stretch to months. Electricity is unreliable; a generator is not a backup but a primary power source for any serious enterprise. The roads are catastrophic, the railways moribund, the air freight expensive enough to make a merchant weep. The naira fluctuates with the volatility of a fever chart. And yet.</p>
+                
+                <p>Walk through any Nigerian market at dawn and you will encounter a phenomenon that defies economic theory: millions of traders conducting billions of dollars in transactions with no contracts, no lawyers, no insurance, and often no fixed addresses. The Alaba International Market in Lagos, a hub for electronics and pirated media, turns over an estimated $5 billion annually. The Onitsha Main Market, sprawling across the eastern bank of the Niger River, is said to be the largest market in West Africa, though no accurate statistics exist because no government has ever successfully mapped it. The Dawanau grain market in Kano handles thousands of tonnes of cereals daily, priced not by futures exchanges but by the accumulated intuition of men who have handled grain since childhood.</p>
+                
+                <p>The practical realities of trading in Nigeria are a masterclass in improvisation. Serious merchants maintain multiple bank accounts across different institutions, hedging against the sudden collapse of any single one. They stock foreign currency in cash, in amounts that would alarm any financial regulator. They build relationships with customs officials that blur the line between bribery and social obligation. They navigate a tax system that is simultaneously rapacious and porous, paying something to everyone and nothing to the state.</p>
+                
+                <div class="pull-quote">
+                    <p>"The Nigerian trader does not compete with the state. He routes around it, as water routes around a stone. The stone remains. The water flows."</p>
+                    <div class="attribution">— Dr. Ngozi Okonkwo, economic historian, University of Lagos</div>
+                </div>
+                
+                <h3>The Voices</h3>
+                
+                <p>I spent four months with Nigerian traders: in the aluminium ware section of Kano's Kurmi Market, in the fabric stalls of Lagos's Balogun Market, in the digital currency exchanges that now operate from laptops in Lekki coffee shops. Their voices do not conform to any single narrative of commerce or survival.</p>
+                
+                <p><strong>The Traditionalists</strong></p>
+                
+                <p>Alhaji Ibrahim Dantata, a seventy-year-old grain merchant in Kano, represents a particular type: the trader who has inherited not merely goods but a methodology. His grandfather traded along the trans-Saharan routes; his father expanded into groundnut exports during the colonial era; he himself has navigated the transition from commodities to currency exchange. His office, located above a grain store in Dawanau, contains no computer. His ledger is a series of notebooks filled with Arabic numerals and Hausa annotations, maintained by a clerk who has worked for him for thirty years.</p>
+                
+                <p>"The young people now," he told me, sipping tea from a tiny glass cup, "they want to trade without touching anything. They buy and sell numbers on a screen. This is not trade. This is gambling." He paused, considering. "But they make money. Sometimes more than me. So who is the fool?"</p>
+                
+                <p>His ambivalence is characteristic. The traditional merchant class in northern Nigeria views the new digital traders with a mixture of contempt and anxiety. They recognise that the world is changing; they are not certain that their accumulated wisdom—of grain quality, of seasonal patterns, of human trust built over decades—translates into this new vocabulary of cryptocurrency and e-commerce.</p>
+                
+                <p><strong>The Modernisers</strong></p>
+                
+                <p>Chioma Okafor, a thirty-four-year-old fashion entrepreneur in Lagos, represents the opposite impulse. She sources fabrics from Balogun Market through WhatsApp, pays suppliers via mobile transfer, and sells to customers in London and New York through Instagram. She has never rented a physical shop. Her inventory is stored in a spare bedroom in her parents' house in Yaba.</p>
+                
+                <p>"The old traders complain about rent, about theft, about the market associations that extort money," she said, showing me her phone with the pride of a craftsman displaying his tools. "I have none of that. My overheads are my data plan and my photographer. The market is wherever my customers are."</p>
+                
+                <p>Her success is real—she employs three people, ships internationally, and speaks of "scaling" with the fluency of a Silicon Valley podcast—but so are her vulnerabilities. When Instagram's algorithm changes, her sales plummet. When the naira crashes, her imported materials become unaffordable. When a customer in Brooklyn disputes a charge, she has no legal recourse. She is, in essence, trading without the social architecture that protected her predecessors.</p>
+                
+                <p><strong>The Pragmatists</strong></p>
+                
+                <p>Then there are those who simply trade what is available and necessary. Mama Nkechi, whose full name is Nkechi Okonkwo but who has been "Mama" to everyone in her Lagos beach community for so long that her given name sounds strange, sells ice. Not fancy ice. Not artisanal ice. Plain frozen water, in plastic bags, to fishermen who need to preserve their catch until the wholesalers arrive.</p>
+                
+                <p>Her business began with a single generator and a chest freezer purchased with savings from her former job as a domestic worker. Now she employs four young men who deliver ice by wheelbarrow to dozens of landing beaches along the Lagos coast. She earns perhaps ₦80,000 monthly—roughly $50—after expenses. "It is not wealth," she told me, counting damp naira notes in a rubber band. "But it is dignity. My children do not beg. My husband is dead, but I am not dead."</p>
+                
+                <p>Her words stayed with me. Dignity. The sense that to trade, even at the smallest scale, is to claim agency in an economy that offers little to those without connections or capital.</p>
+                
+                <h3>The Cost</h3>
+                
+                <p>Financially, trading in Nigeria is an act of economic heroism that makes no sense on paper. Import duties can exceed 30 percent. Multiple taxation—federal, state, local, market association, "environmental" levies, security fees—can consume half a trader's margin before a single item is sold. The naira's instability means that a shipment priced in dollars can become unprofitable between order and delivery. And yet an estimated 70 percent of Nigeria's workforce operates in the informal sector, not because they are irrational but because the formal sector offers them nothing.</p>
+                
+                <p>Socially, the cost is measured in bodies. Market trading in Nigeria is physically brutal. The women who sell tomatoes and peppers in Lagos markets work fourteen-hour days in tropical heat, carrying loads that deform their spines, breathing air thick with exhaust and decay. The young men who load and unload trucks at Alaba work without insurance, without contracts, without protection from the crushing injuries that are routine. The digital traders who stare at screens until 3 a.m. suffer a different but no less real erosion.</p>
+                
+                <p>Existentially, there is a subtler cost: the absence of a Nigerian voice in global trade discourse. We trade voraciously—Nigeria is among the largest economies in Africa by trade volume—but we do not set the terms. We import not merely goods but entire frameworks of value, learning to desire what we are shown to desire, to price what we are told to price. Our trading is mute. We are the market, but we are rarely the merchants who matter.</p>
+                
+                <h3>What They Dream Of</h3>
+                
+                <p>In my final interview, I spoke with Emeka, a twenty-three-year-old who trades cryptocurrency from a shared apartment in Lekki. He does not know Alhaji Ibrahim in Kano, and would probably view him with the same mixture of pity and anxiety that the old merchant directs at him. But they share something: the belief that trade is not merely survival but aspiration, a way of becoming someone other than what birth prescribed.</p>
+                
+                <p>"I want to build something," Emeka said, his eyes fixed on a screen showing Bitcoin's volatile dance. "Not just make money. Build. The old traders, they built markets that lasted generations. Can I build something digital that lasts? I don't know. But I have to try."</p>
+                
+                <p>Perhaps he will. Or perhaps the future belongs to someone else entirely: Nigerian women who are transforming informal savings groups into microfinance networks, young graduates who are using blockchain to trace agricultural supply chains, the uncounted millions who trade not for glory but for the simple, radical act of feeding their families one more day.</p>
+                
+                <p>What is certain is that Nigeria will continue to trade, and to trade with extraordinary ingenuity. The ports may remain clogged, the regulations absurd, the currency unstable—but the market, in its infinite adaptability, will route around every obstacle. The question is not whether Nigerians will find their place in global commerce. The question is whether the world will learn to understand what they have built, in the shadows of official notice, with nothing but need, nerve, and the ancient wisdom of the middleman.</p>
+                
+                <p>Back at Mile 12, Alhaji Musa Yusuf finally reached an agreement with the pepper seller. I did not see the final price; such things are not witnessed by outsiders. But I saw him load two sacks of peppers onto his pickup, and I saw her count the money with the speed of a musician playing an instrument she has mastered. They did not shake hands. They did not need to. The trade was its own handshake, its own contract, its own fragile monument to an economy that the world refuses to see but cannot survive without.</p>
+                
+                <p>The sun was rising over Lagos. The market was fully awake now, a city within a city, a parliament of the unrepresented, trading in peppers and hope.</p>
+            </div>
+        </article>
+    </section>
+
+    <!-- More Stories -->
+    <section class="container">
+        <div class="section-header">
+            <h2>From This Issue</h2>
+            <div class="divider"></div>
+            <p>More voices, more appetites, more Nigeria</p>
+        </div>
+        
+        <div class="article-grid">
+            <article class="article-card">
+                <div class="article-image food"></div>
+                <div class="article-content">
+                    <div class="category">Food</div>
+                    <h3>The Garri Revolution</h3>
+                    <p>How Nigeria's most humble staple became the unlikely hero of a new culinary nationalism.</p>
+                    <div class="meta">By Yemisi Aribisala &mdash; 10 min</div>
+                </div>
+            </article>
+            
+            <article class="article-card">
+                <div class="article-image market"></div>
+                <div class="article-content">
+                    <div class="category">Commerce</div>
+                    <h3>The Okada Economy</h3>
+                    <p>Motorcycle taxis move Lagos. Their riders move everything else—including the city's political future.</p>
+                    <div class="meta">By Lola Shoneyin &mdash; 12 min</div>
+                </div>
+            </article>
+            
+            <article class="article-card">
+                <div class="article-image music"></div>
+                <div class="article-content">
+                    <div class="category">Culture</div>
+                    <h3>Afrobeats and the Art of the Hustle</h3>
+                    <p>Inside the musical marketplace where talent is cheap and distribution is everything.</p>
+                    <div class="meta">By Teju Cole &mdash; 15 min</div>
+                </div>
+            </article>
+            
+            <article class="article-card">
+                <div class="article-image fashion"></div>
+                <div class="article-content">
+                    <div class="category">Style</div>
+                    <h3>The Tailors of Yaba</h3>
+                    <p>Men with measuring tapes and dreams of Paris run Lagos's most sophisticated informal ateliers.</p>
+                    <div class="meta">By Duro Olowu &mdash; 11 min</div>
+                </div>
+            </article>
+            
+            <article class="article-card">
+                <div class="article-image tech"></div>
+                <div class="article-content">
+                    <div class="category">Technology</div>
+                    <h3>The Battery Women</h3>
+                    <p>In a nation without reliable power, the women who charge phones for a living are infrastructure.</p>
+                    <div class="meta">By Nnedi Okorafor &mdash; 9 min</div>
+                </div>
+            </article>
+            
+            <article class="article-card">
+                <div class="article-image art"></div>
+                <div class="article-content">
+                    <div class="category">Art</div>
+                    <h3>Market as Museum</h3>
+                    <p>The collectors who find contemporary African art not in galleries but in the chaos of Lagos markets.</p>
+                    <div class="meta">By Victor Ehikhamenor &mdash; 13 min</div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contributors -->
+    <section class="contributors" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contributors</h2>
+                <div class="divider"></div>
+                <p>The voices behind this issue</p>
+            </div>
+            
+            <div class="contributors-grid">
+                <div class="contributor">
+                    <div class="contributor-avatar">OA</div>
+                    <h4>Osagie Aromose</h4>
+                    <p>Cover story on Nigerian trade culture. Based in Lagos.</p>
+                </div>
+                <div class="contributor">
+                    <div class="contributor-avatar">CU</div>
+                    <h4>Chika Unigwe</h4>
+                    <p>First person on cold-chain entrepreneurship. Based in Atlanta.</p>
+                </div>
+                <div class="contributor">
+                    <div class="contributor-avatar">EI</div>
+                    <h4>Emmanuel Iduma</h4>
+                    <p>Investigation into agricultural cartels. Based in New York.</p>
+                </div>
+                <div class="contributor">
+                    <div class="contributor-avatar">AF</div>
+                    <h4>Aminatta Forna</h4>
+                    <p>Profile of Kano's leatherworking tradition. Based in London.</p>
+                </div>
+                <div class="contributor">
+                    <div class="contributor-avatar">YA</div>
+                    <h4>Yemisi Aribisala</h4>
+                    <p>Essay on garri and culinary nationalism. Based in Lagos.</p>
+                </div>
+                <div class="contributor">
+                    <div class="contributor-avatar">LS</div>
+                    <h4>Lola Shoneyin</h4>
+                    <p>Report on motorcycle taxi economics. Based in Abuja.</p>
+                </div>
+                <div class="contributor">
+                    <div class="contributor-avatar">TC</div>
+                    <h4>Teju Cole</h4>
+                    <p>Cultural analysis of Afrobeats marketplace. Based in Cambridge, MA.</p>
+                </div>
+                <div class="contributor">
+                    <div class="contributor-avatar">NO</div>
+                    <h4>Nnedi Okorafor</h4>
+                    <p>Portrait of phone-charging micro-enterprises. Based in Phoenix.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3>Lagos Review</h3>
+            <p>A quarterly magazine examining Nigerian culture through the lens of appetite—what we consume, what we desire, and what we refuse to let go.</p>
+            <div class="social">
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">Newsletter</a>
+                <a href="#">Submissions</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Lagos Review. All rights reserved.<br>
+                Published in Lagos, Nigeria. Read everywhere.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
